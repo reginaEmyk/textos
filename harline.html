@@ -4,112 +4,272 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Gotham — Presentation (Harley Quinn vs Punchline)</title>
+
   <style>
     :root{
-      --bg:#0b0b0b; --card:#0f1720; --accent:#ff2d8b; --muted:rgba(255,255,255,0.7);
+      --bg:#0b0b0b; 
+      --card:#0f1720; 
+      --accent:#ff2d8b; 
+      --muted:rgba(255,255,255,0.75);
       --max-width:1600px;
     }
-    html,body{height:100%;}
-    body{
-      margin:0; background:linear-gradient(180deg,#07070a 0%, #0f1114 100%); color:white; font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; display:flex; align-items:center; justify-content:center;
-      padding:40px;
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(180deg,#07070a 0%, #0f1114 100%);
+      color: white;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto;
+      min-height: 100%;
     }
-    .stage{width:100%;max-width:var(--max-width);height:85vh;display:grid;grid-template-columns:260px 1fr 260px;gap:20px;align-items:stretch;}
+
+    /* Container principal centralizado, mas sem flex que "puxa" o below */
+    .stage {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 40px auto 60px auto; /* espaço inferior para separar do below */
+      height: 85vh;
+      display: grid;
+      grid-template-columns: 400px 1fr 400px;
+      gap: 20px;
+      align-items: stretch;
+    }
 
     /* SIDEBARS */
-    .sidebar{background:rgba(10,10,10,0.45);backdrop-filter:blur(6px);padding:18px;border-radius:14px;overflow:auto}
-    .sidebar h2{margin:0 0 8px 0;font-size:18px}
-    .sidebar p{margin:0 0 12px 0;color:var(--muted);font-size:14px;line-height:1.4}
-    .tips{font-weight:700}
-
-    /* CENTER COMIC VIEW */
-    .comic-stage{background:linear-gradient(180deg,#111 0%,#100a0a 100%);border-radius:16px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:28px}
-    .comic-frame{width:75%;height:100%;max-height:100%;display:flex;align-items:center;justify-content:center;position:relative}
-
-    /* vertical slow scroll */
-    .vscroll{position:absolute;top:0;left:50%;transform:translateX(-50%);width:80%;display:flex;flex-direction:column;gap:24px;overflow:hidden}
-    .vimg{width:100%;height:auto;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,0.6)}
-    /* projector-friendly */
-    .side-title{font-size:20px;margin-bottom:8px}
-    .quote{font-style:italic;color:#ffd6ea;border-left:3px solid var(--accent);padding-left:10px;margin:12px 0}
-
-    /* responsive / vertical screens should blur sidebars */
-    @media (max-width:900px){
-      body{padding:12px}
-      .stage{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;height:95vh}
-      .sidebar{display:none}
-      .comic-frame{width:100%}
-    }
-    @media (max-width:480px){
-      .panel{min-width:320px;min-height:420px}
+    .sidebar {
+      background: rgba(10,10,10,0.45);
+      backdrop-filter: blur(6px);
+      padding: 18px;
+      border-radius: 14px;
+      overflow: auto;
     }
 
-    /* vertical (phone rotated) blur rule: user requested blur when vertical - we rely on CSS orientation if supported */
-    @media (orientation:portrait){
-      .sidebar{filter:blur(6px);opacity:0.9}
+    .side-title {
+      font-size: 20px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .sidebar p {
+      margin: 0 0 12px 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .quote {
+      font-style: italic;
+      color: #ffd6ea;
+      border-left: 3px solid var(--accent);
+      padding-left: 10px;
+      margin: 14px 0;
+    }
+
+    /* CENTRO – scroll vertical */
+    .comic-stage {
+      background: linear-gradient(180deg,#111 0%,#0c0b0c 100%);
+      border-radius: 16px;
+      padding: 28px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+
+    .comic-frame {
+      width: 75%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+
+    .vscroll {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80%;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      overflow: hidden;
+    }
+
+    .comic-frame { width: calc(100% - 14px); }   /* 7px de cada lado */
+.vscroll { width: calc(100% - 14px); }       /* idem */
+
+    .vimg {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+    }
+
+    /* BELOW CONTENT */
+    .below-content {
+      max-width: var(--max-width);
+      margin: 0 auto 120px auto;
+      padding: 0 20px;
+    }
+
+    .below-content h1 {
+      font-size: 32px;
+      margin-top: 40px;
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    .below-content p {
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 16px;
+      max-width: 900px;
+    }
+
+    .extra-img {
+      width: 100%;
+      max-width: 700px;
+      border-radius: 10px;
+      display: block;
+      margin: 30px 0;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .stage {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr auto;
+        height: auto;
+      }
+      .sidebar { display: none; }
+      .comic-frame { width: 100%; }
+    }
+
+    @media (orientation: portrait) {
+      .sidebar { filter: blur(6px); opacity: 0.9; }
     }
   </style>
 </head>
+
 <body>
+
   <div class="stage">
+
+    <!-- LEFT SIDEBAR -->
     <aside class="sidebar">
       <div class="side-title">Conceitos de autoria</div>
-      <p class="tips">(Só em negrito no slide principal)</p>
-      <p><strong>Mostrar responsabilidade da DC</strong> ao criar enredos e tomar autoria das narrativas.</p>
-      <p><strong>Inspirar colegas</strong> a criarem personagens com análise crítica.</p>
+      
+      <p>“A autoria se constitui no processo de produção do texto, quando o sujeito assume seu dizer e realiza escolhas que organizam o enunciado.”
+        (MARCUSCHI, Luiz A. Produção textual, análise de gêneros e compreensão, 2008.)</p>
+      <p>"O enunciado não é uma coisa fechada em si, mas uma resposta a enunciados anteriores e, ao mesmo tempo, uma orientação para futuras respostas.”
+        (Bakhtin, Problemas da Poética de Dostoiévski, 2002)</p>
 
-      <div style="height:12px"></div>
-      <div class="side-title">Objetivos</div>
-      <p>- Não colocar uma personagem contra a outra; analisar escolhas de criação e consequências.</p>
-      <p>- Demonstrar radicialização vs. corrupção sentimental (citações de Tynion IV).</p>
+      <div class="side-title" style="margin-top:14px;">Objetivos</div>
+      <p>- Não colocar Harley contra Punchline, mas analisar escolhas da DC e a responsividade em sua autoria.</p>
+      <p>- Inspirar a dinâmica de criação de personagens.</p>
 
-      <div style="height:12px"></div>
-      <div class="side-title">Modelo Big Five</div>
-      <p><strong>Abertura</strong>: grau de curiosidade e imaginação.</p>
-      <p><strong>Conscienciosidade</strong>: organização e senso de responsabilidade.</p>
-      <p><strong>Extroversão</strong>: nível de energia social.</p>
-      <p><strong>Amabilidade</strong>: empatia e cooperação.</p>
-      <p><strong>Neuroticismo</strong>: sensibilidade emocional / reatividade.</p>
 
-      <div style="height:12px"></div>
-      <div class="quote">“uma boa pessoa presa numa relação abusiva com um homem terrível.” — Paul Dini, 2016</div>
+      <div class="side-title" style="margin-top:14px;">A origem da Harley Quinn</div>
+      <p>- Uma psiquiatra que se apaixona pelo Joker, criada pelo um alívio cômico em Batman Animated Series</p>
+      <p>- “Arlecchino é o zanni mais conhecido da Commedia dell’Arte: ágil, acrobático, malandro e faminto, um servo que resolve conflitos por meio de esperteza e improvisação.”
+        (BARBARA, Giovanni. A Commedia dell’Arte: personagens e convenções, 2010.)</p>
+      <p>- "Mas ao se apaixonar, passa a ter espírito e 
+        consegue finalmente mentir. [...]
+        O arlequim seria o diamante bruto, que é polido pelo amor."<a href="https://repositorio.ufba.br/bitstream/ri/32186/3/Tese%20deposito%20.pdf" style="color: inherit; text-decoration: none;"> Carlos Rabelo, UFBA.</a>
 
+      <div class="quote">“[Harley é] uma boa pessoa presa numa relação abusiva com um homem terrível.” — Paul Dini, criador da Harley, 2016</div>
     </aside>
 
-    <main class="comic-stage" role="main" aria-label="Comic presentation">
+
+    <!-- CENTER -->
+    <main class="comic-stage">
       <div class="comic-frame">
-        <div id="vscroll" class="vscroll" aria-live="polite">
-          <img src="https://comicnewbies.com/wp-content/uploads/2020/06/harley-quinn-vs-punchline-1.jpg" class="vimg" alt="panel 1">
-          <img src="https://comicnewbies.com/wp-content/uploads/2020/06/harley-quinn-vs-punchline-1.jpg" class="vimg" alt="panel 2">
-          <img src="IMAGE_URL_3" class="vimg" alt="panel 3">
-          <img src="IMAGE_URL_4" class="vimg" alt="panel 4">
-          <img src="IMAGE_URL_5" class="vimg" alt="panel 5">
+        <div id="vscroll" class="vscroll">
+          <img src="https://comicnewbies.com/wp-content/uploads/2020/06/harley-quinn-vs-punchline-1.jpg" class="vimg">
+          <img src="https://comicnewbies.com/wp-content/uploads/2020/06/harley-quinn-vs-punchline-2.jpg" class="vimg">
+          <img src="https://comicnewbies.com/wp-content/uploads/2020/06/harley-quinn-vs-punchline-3.jpg" class="vimg">
+          <img src="https://comicnewbies.com/wp-content/uploads/2020/06/harley-quinn-vs-punchline-4.jpg" class="vimg">
+          <img src="https://comicnewbies.com/wp-content/uploads/2020/10/Harley-Quinn-VS-Punchline-The-Joker-War-1.jpg" class="vimg">
+          <img src="https://comicnewbies.com/wp-content/uploads/2020/10/Harley-Quinn-VS-Punchline-The-Joker-War-2.jpg" class="vimg">
+          <img src="https://comicnewbies.com/wp-content/uploads/2020/10/Harley-Quinn-VS-Punchline-The-Joker-War-3.jpg" class="vimg">
+          <img src="https://comicnewbies.com/wp-content/uploads/2020/10/Harley-Quinn-VS-Punchline-The-Joker-War-4.jpg" class="vimg">
+          <img src="https://comicnewbies.com/wp-content/uploads/2020/10/Harley-Quinn-VS-Punchline-The-Joker-War-5.jpg" class="vimg">
+          <img src="https://comicnewbies.com/wp-content/uploads/2020/10/Harley-Quinn-VS-Punchline-The-Joker-War-6.jpg" class="vimg">
+          <img src="https://comicnewbies.com/wp-content/uploads/2020/10/Harley-Quinn-VS-Punchline-The-Joker-War-7.jpg" class="vimg">
+                    <img src="https://comicnewbies.com/wp-content/uploads/2020/10/Harley-Quinn-VS-Punchline-The-Joker-War-1.jpg" class="vimg">
+          <img src="https://comicnewbies.com/wp-content/uploads/2020/06/harley-quinn-vs-punchline-1.jpg" class="vimg">
+          <img src="IMAGE_URL_3" class="vimg">
+          <img src="IMAGE_URL_4" class="vimg">
+          <img src="IMAGE_URL_5" class="vimg">
         </div>
       </div>
     </main>
 
+
+    <!-- RIGHT SIDEBAR -->
     <aside class="sidebar">
-      <div class="side-title">Citações & contexto</div>
-      <p>“Punchline representa pessoas jovens sendo radicalizadas por ideologias sombrias...” — James Tynion IV</p>
-      <p>“Joker was very dark; we needed someone to bring a different energy...” — Bruce Timm</p>
+      <div class="side-title">A Origem da Punchline</div>
 
-      <div style="height:12px"></div>
-      <div class="side-title">Notas para apresentação</div>
-      <p>- Projetor primeiro: use resolução alta (set --max-width in :root).</p>
-      <p>- Em telas verticais os sidebars ficam borrados para priorizar leitura.</p>
-      <p>- Para imprimir/compartilhar, substitua imagens por versões com licença apropriada.</p>
 
+      <div class="quote">
+        “Punchline representa pessoas jovens sendo radicalizadas por ideologias sombrias” — James Tynion IV, criador da Punchline, 2020
+      </div>
+      <p>“Ela acredita ao máximo no que o Coringa é e o que ele representa, provavelmente até mais do que o próprio Coringa acredita no que diz representar.” — James Tynion IV</p>
+
+
+      <div class="side-title" style="margin-top:14px;">Notas</div>
+      <p>- Harley é uma vítima do Joker que reforça como ele é manipulador, sempre na esperança que ele a ame. Por ser muito amada, sua personagem foi desenvolvida, e não seria de bom grado ao público mantê-la acorrentada ao Joker. Em concordância com tempos de emancipação feminina, ela cresceu para além dele, e punchline ajuda a garantir essa distância. Foi lentamente aproximada da personagem Hera Venenosa e se tornou uma anti-heroína.</p>
+      <p>- Punchline é uma companheira do Joker apaixonada pelo seu caos e anarquia. Como personagem, há espaço para ela deixar o Joker e continuar sua ideologia par além dele (mas ela já foi sabotada enquanto se tornava a rainha do crime de Gotham). </p>
     </aside>
+
   </div>
 
+
+  <!-- BELOW CONTENT — AGORA REALMENTE FICA EMBAIXO -->
+
+  <section class="below-content">
+    <!-- <h1>Harley Quinn — Notas de Personagem</h1>
+    <p>Aqui você adiciona análise adicional, breakdown das cenas, citações completas ou material de apoio para a apresentação.</p> -->
+    <div style="overflow: auto; text-align: center; max-width: 198%; margin: 0 auto;">
+      <img src="https://waltscomicshop.com/cdn/shop/products/joker-harley-quinn-uncovered-1-one-shot-cover-a-alex-ross-250029.jpg" 
+           alt="Capa com Coringa e Arlequina" 
+           style="float: left; width: 48%; margin-right: 4%;">
+      
+      <img src="https://preview.redd.it/comic-excerpt-the-joker-and-punchline-on-a-variant-cover-v0-mvg1z4ropzic1.jpeg?width=640&crop=smart&auto=webp&s=a9f6f582fec1229922576b74bd2281d314f3ac99" 
+           class="extra-img" 
+           alt="Punchline e Joker" 
+           style="float: left; width: 48%;">
+           <img src="https://s3.amazonaws.com/comicgeeks/comics/covers/large-2218150.jpg" 
+                class="extra-img" 
+                alt="Punchline e Joker" 
+                style="float: left; width: 48%;">
+  </div>
+
+    <h1>Modelo Big Five</h1>
+  <p><strong>Abertura:</strong> imaginação / curiosidade.</p>
+  <p><strong>Conscienciosidade:</strong> organização / disciplina.</p>
+  <p><strong>Extroversão:</strong> energia social.</p>
+  <p><strong>Amabilidade:</strong> empatia / colaboração.</p>
+  <p><strong>Neuroticismo:</strong> reatividade emocional.</p>
+  </section>
+
+
   <script>
-    // slow automatic vertical scroll
+    // Scroll vertical suave
     (function(){
       const sc = document.getElementById('vscroll');
       let y = 0;
-      function step(){ y += 0.4; sc.style.transform = `translate(-50%, -${y}px)`; requestAnimationFrame(step); }
+      function step(){
+        y += 0.35; 
+        sc.style.transform = `translate(-50%, -${y}px)`;
+        requestAnimationFrame(step);
+      }
       requestAnimationFrame(step);
     })();
   </script>
+
 </body>
 </html>
